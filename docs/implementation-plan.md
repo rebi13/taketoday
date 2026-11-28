@@ -7,6 +7,7 @@
 
 | 날짜 | 내용 |
 |---|---|
+| 2026-11-28 | 방 화면(#28): `widgets/room-view` 4:3 캔버스에 `seed/room-slots.json`의 % 위치로 슬롯 10칸, 레이어는 `--z-*` 토큰(바닥재 `--z-flooring`, 꾸미기 `--z-costume` 추가). 캐릭터 자리는 room-slots.json의 `character`. 에셋 전에는 세트 대표색(`--item-*`)의 카테고리별 단색 도형, 빈 방 기본 배경은 `--room-*`. S10 홈은 840 이상에서 왼쪽 방·오른쪽 추천, 세로가 짧으면(`short:`, 높이 500 미만) 방을 작게 접음. 방을 누르면 S18. S18은 빈 슬롯을 점선으로(P14는 #31) |
 | 2026-11-28 | 아이템·인벤토리·배치 스키마(#27): `item_sets`·`items`(시드 전용, 시작 선물은 무료·꾸미기만 기준점을 CHECK로), `inventories`((user_id, item_id) 유니크 제약), `room_placements`((user_id, slot_key)·(user_id, item_id) 유니크, (user_id, item_id) → inventories 외래 키로 가진 것만 놓기, 좌표 x·y nullable). 슬롯 key는 `room_slot_key` enum으로 두고 `seed/room-slots.json`과 테스트로 맞춘다. 슬롯 위치는 DB에 넣지 않고 파일에서 읽는다. `pnpm db:seed`가 아이템도 넣는다. 에셋 전에는 화면이 단색 도형으로 그린다(#28) |
 | 2026-11-28 | M3 회고(docs/retrospectives/m3.md). M4 구매는 정산처럼 PGlite 테스트로, 하루를 기다려야 확인되는 기능은 PR에 확인 방법을 적는다. 실제 앱 확인 항목은 M4 중에 한꺼번에 |
 | 2026-11-04 | 재화 표시(#26): 홈 상단 잔액(`WalletBalance`), P09 어제 보상 도착은 `daily_settlements.seen_at`이 빈 보상 정산으로 띄우고 닫으면 표시(매일 작업이 먼저 정산해도 다음 접속에 한 번). 여러 날 밀렸으면 합쳐서 "지난 보상". S17 지난 날은 정산 결과(받은 보상)로 보여 주고, 기록 화면도 먼저 밀린 정산을 한다. 매일 작업은 결과 수를 로그에 남김 |

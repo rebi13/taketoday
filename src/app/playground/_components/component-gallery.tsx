@@ -1,6 +1,8 @@
 import { PlusIcon } from "lucide-react";
 
 import { CharacterFigure } from "@/entities/character";
+import { RoomView } from "@/widgets/room-view";
+import { EMPTY_ROOM, FULL_ROOM, STARTER_ROOM } from "./room-samples";
 import {
   CheckCriteriaBox,
   CheckCriteriaDialog,
@@ -329,6 +331,15 @@ export function ComponentGallery() {
           <PendingRewardMeter count={0} />
           <PendingRewardMeter count={3} />
           <PendingRewardMeter count={10} />
+        </div>
+      </Section>
+
+      <Section title="RoomView (widgets/room-view) · 빈 방(decorate) · 시작 선물 · 10칸 모두">
+        <div className="grid gap-4 mid:grid-cols-2">
+          <RoomView room={EMPTY_ROOM} mode="decorate" />
+          <RoomView room={STARTER_ROOM} />
+          <RoomView room={FULL_ROOM} />
+          <RoomView room={STARTER_ROOM} mode="decorate" />
         </div>
       </Section>
 

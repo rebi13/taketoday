@@ -86,3 +86,10 @@ export {
   type Wallet,
 } from "./settlement";
 export { runDailyJob, type DailyJobResult } from "./jobs";
+export {
+  getRoom,
+  type Room,
+  type RoomBox,
+  type RoomItem,
+  type RoomSlot,
+} from "./room";
