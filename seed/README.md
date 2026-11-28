@@ -29,7 +29,7 @@ DB에는 `pnpm db:seed`(`src/server/db/seed/`)가 넣습니다. 운영은 Vercel
   - `slotType`: `wall_deco`·`floor_deco`는 각각 슬롯 두 칸(`_1`, `_2`)에 놓을 수 있습니다
   - `costumeAnchor`: 캐릭터 꾸미기가 붙는 기준점 `head` / `body` / `paws`
   - `asset`: 에셋을 만들기 전에는 `null`. 만들면 `public/` 아래 경로
-- `room-slots.json`의 위치값은 1차안입니다. 디자인 시안이 나오면 맞춰 조정합니다.
+- `room-slots.json`의 위치값은 1차안입니다. 디자인 시안이 나오면 맞춰 조정합니다. 슬롯은 DB에 넣지 않고 화면이 이 파일에서 읽습니다. `key`를 바꾸거나 더하면 DB의 `room_slot_key` enum도 마이그레이션으로 함께 바꿉니다(`seed-compat.test.ts`가 둘이 같은지 봅니다).
 
 ## 금액·상한 상수
 

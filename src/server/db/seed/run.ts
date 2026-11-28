@@ -21,7 +21,7 @@ async function main() {
     const result = await db.transaction((tx) => applySeed(tx, seed));
     console.log(
       [
-        `시드 적용: 구역 ${seed.zones.length} · 캐릭터 ${seed.characters.types.length} · 미션 템플릿 ${seed.missions.length}`,
+        `시드 적용: 구역 ${seed.zones.length} · 캐릭터 ${seed.characters.types.length} · 미션 템플릿 ${seed.missions.length} · 아이템 ${seed.items.length}`,
         `새 템플릿 ${result.added.length} · 문장 바뀐 템플릿 ${result.textChanged.length} · 반영한 사용자 미션 ${result.missionsUpdated}`,
       ].join("\n"),
     );
