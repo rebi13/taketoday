@@ -7,6 +7,7 @@
 
 | 날짜 | 내용 |
 |---|---|
+| 2026-11-28 | M3 회고(docs/retrospectives/m3.md). M4 구매는 정산처럼 PGlite 테스트로, 하루를 기다려야 확인되는 기능은 PR에 확인 방법을 적는다. 실제 앱 확인 항목은 M4 중에 한꺼번에 |
 | 2026-11-04 | 재화 표시(#26): 홈 상단 잔액(`WalletBalance`), P09 어제 보상 도착은 `daily_settlements.seen_at`이 빈 보상 정산으로 띄우고 닫으면 표시(매일 작업이 먼저 정산해도 다음 접속에 한 번). 여러 날 밀렸으면 합쳐서 "지난 보상". S17 지난 날은 정산 결과(받은 보상)로 보여 주고, 기록 화면도 먼저 밀린 정산을 한다. 매일 작업은 결과 수를 로그에 남김 |
 | 2026-11-04 | 매일 작업(#25): Vercel Cron `5 15 * * *`(서울 00:05) → `/api/jobs/daily`, `CRON_SECRET` Bearer 검증. 미정산 날이 있는 active 사용자를 사용자마다 한 트랜잭션으로 `settlePendingDays`(지연 정산과 같은 함수). 탈퇴 파기는 #40, 알림 예약은 M5에서 같은 작업에 붙임 |
 | 2026-11-04 | 정산·재화(#24): `daily_settlements`·`wallet_transactions` 테이블, `completions.settlement_id` 외래 키. 지연 정산은 홈 첫 요청(`getTodayRecommendations`) 트랜잭션에서 밀린 날을 모두 정산. 잔액은 거래 합계. 서비스 DB 테스트는 PGlite(ADR 0010) |
@@ -528,5 +529,5 @@ taketoday/
 이 프로젝트는 결과물과 함께 의사결정 과정을 보여주는 것이 목적이므로, 개발 중에도 기록을 남긴다.
 
 - **ADR** (`docs/adr/NNN-제목.md`): 결정, 고려한 대안, 이유, 결과. 첫 후보: 폴더 구조(FSD 축소판 + server 분리), Next.js + Neon 선택, Drizzle 선택, shadcn/ui와 디자인 토큰 구조, 지연 정산 + cron 백업, 폴링 대신 지연 메시지 알림(무료 한도 보호), 도메인 로직 순수 함수 분리.
-- **마일스톤 회고** (`docs/retrospectives/`): 마일스톤마다 계획과 실제의 차이, 바꾼 결정과 이유. M1·M2는 [m1-m2.md](retrospectives/m1-m2.md).
+- **마일스톤 회고** (`docs/retrospectives/`): 마일스톤마다 계획과 실제의 차이, 바꾼 결정과 이유. M1·M2는 [m1-m2.md](retrospectives/m1-m2.md), M3는 [m3.md](retrospectives/m3.md).
 - **기획서 변경 이력**: 기획이 바뀌면 기획서 변경 이력에 같이 남긴다.
