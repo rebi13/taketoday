@@ -7,6 +7,7 @@
 
 | 날짜 | 내용 |
 |---|---|
+| 2026-11-28 | 아이템·인벤토리·배치 스키마(#27): `item_sets`·`items`(시드 전용, 시작 선물은 무료·꾸미기만 기준점을 CHECK로), `inventories`((user_id, item_id) 유니크 제약), `room_placements`((user_id, slot_key)·(user_id, item_id) 유니크, (user_id, item_id) → inventories 외래 키로 가진 것만 놓기, 좌표 x·y nullable). 슬롯 key는 `room_slot_key` enum으로 두고 `seed/room-slots.json`과 테스트로 맞춘다. 슬롯 위치는 DB에 넣지 않고 파일에서 읽는다. `pnpm db:seed`가 아이템도 넣는다. 에셋 전에는 화면이 단색 도형으로 그린다(#28) |
 | 2026-11-04 | 재화 표시(#26): 홈 상단 잔액(`WalletBalance`), P09 어제 보상 도착은 `daily_settlements.seen_at`이 빈 보상 정산으로 띄우고 닫으면 표시(매일 작업이 먼저 정산해도 다음 접속에 한 번). 여러 날 밀렸으면 합쳐서 "지난 보상". S17 지난 날은 정산 결과(받은 보상)로 보여 주고, 기록 화면도 먼저 밀린 정산을 한다. 매일 작업은 결과 수를 로그에 남김 |
 | 2026-11-04 | 매일 작업(#25): Vercel Cron `5 15 * * *`(서울 00:05) → `/api/jobs/daily`, `CRON_SECRET` Bearer 검증. 미정산 날이 있는 active 사용자를 사용자마다 한 트랜잭션으로 `settlePendingDays`(지연 정산과 같은 함수). 탈퇴 파기는 #40, 알림 예약은 M5에서 같은 작업에 붙임 |
 | 2026-11-04 | 정산·재화(#24): `daily_settlements`·`wallet_transactions` 테이블, `completions.settlement_id` 외래 키. 지연 정산은 홈 첫 요청(`getTodayRecommendations`) 트랜잭션에서 밀린 날을 모두 정산. 잔액은 거래 합계. 서비스 DB 테스트는 PGlite(ADR 0010) |
@@ -362,8 +363,9 @@ taketoday/
 | completions | local_date 인덱스, canceled_at, settlement_id nullable, daily_mission당 취소 안 한 완료 하나(부분 유니크) |
 | daily_settlements | **(user_id, local_date) 유니크** — 중복 정산 방지의 핵심. 인정 0개인 날도 남겨 다시 정산하지 않음 |
 | wallet_transactions | reason enum에 `personal_reward`, `shared_reward`, `purchase`, `gacha`, `gacha_refund`, `bonus_roulette`. 보상은 (user_id, reason, related_id) 부분 유니크로 같은 정산을 두 번 주지 않음. 잔액은 합계(캐시 컬럼 없음) |
-| items, inventories | inventories (user_id, item_id) 유니크 |
-| room_placements | (user_id, slot_key) 유니크 |
+| item_sets, items | 시드로만 변경. 시작 선물은 가격 0, 꾸미기만 기준점(CHECK) |
+| inventories | (user_id, item_id) 유니크 제약 — 같은 아이템 하나만 |
+| room_placements | (user_id, slot_key) 유니크, (user_id, item_id) 유니크(같은 아이템은 한 칸에만), (user_id, item_id) → inventories 외래 키(가진 것만 놓기), 좌표 x·y nullable(2단계) |
 | character_types, characters | 시드 3종 |
 | push_subscriptions | endpoint 유니크, 만료(410) 시 삭제 |
 | notification_logs | (user_id, local_date, kind) 유니크 |
@@ -520,7 +522,7 @@ taketoday/
 - [x] 정산 함수가 "받을 사람 목록 + 금액"을 반환 (`settleDay`)
 - [x] 리스트 접근 권한 확인이 `canAccessList()` 한 함수로 모여 있음 (`server/domain/list-access.ts`)
 - [x] 상한 카운트가 reason별로 분리 (`settleDay`의 사람×사유별 상한)
-- [ ] room_placements에 좌표 컬럼(nullable) 존재 — 2단계 자유 배치 대비
+- [x] room_placements에 좌표 컬럼(nullable) 존재 — 2단계 자유 배치 대비 (`x`·`y`, 캔버스 대비 %)
 - [ ] Auth.js에 provider 추가만으로 카카오·네이버 연결 가능
 
 ## 9. 기록 (커리어 목적)

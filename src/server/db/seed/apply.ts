@@ -6,14 +6,23 @@ import type { PgColumn, PgTransaction } from "drizzle-orm/pg-core";
 import { z } from "zod";
 import {
   charactersSchema,
+  itemSchema,
+  itemSetSchema,
   missionTemplateSchema,
   zoneSchema,
 } from "../../../../seed/schema";
-import { characterTypes, missionTemplates, missions, zones } from "../schema";
+import {
+  characterTypes,
+  itemSets,
+  items,
+  missionTemplates,
+  missions,
+  zones,
+} from "../schema";
 import { pickMissionsToSync, planTemplates, type TemplatePlan } from "./plan";
 
-// seed/의 구역·기본 미션·캐릭터 종류를 DB에 맞춘다. 여러 번 돌려도 결과가 같다.
-// 아이템 시드는 M4(#27)에서 붙인다.
+// seed/의 구역·기본 미션·캐릭터 종류·아이템을 DB에 맞춘다. 여러 번 돌려도 결과가 같다.
+// 방 슬롯(room-slots.json)은 DB에 넣지 않고 화면이 파일에서 읽는다. 슬롯 key는 room_slot_key enum.
 
 const SEED_DIR = join(process.cwd(), "seed");
 const load = (name: string): unknown =>
@@ -24,6 +33,8 @@ export function loadSeed() {
     zones: z.array(zoneSchema).parse(load("zones.json")),
     missions: z.array(missionTemplateSchema).parse(load("missions.json")),
     characters: charactersSchema.parse(load("characters.json")),
+    itemSets: z.array(itemSetSchema).parse(load("item-sets.json")),
+    items: z.array(itemSchema).parse(load("items.json")),
   };
 }
 
@@ -78,6 +89,55 @@ export async function applySeed(tx: Tx, seed: Seed): Promise<SeedResult> {
       set: {
         name: excluded(characterTypes.name),
         sortOrder: excluded(characterTypes.sortOrder),
+      },
+    });
+
+  await tx
+    .insert(itemSets)
+    .values(
+      seed.itemSets.map((set, index) => ({
+        id: set.id,
+        name: set.name,
+        sortOrder: index + 1,
+      })),
+    )
+    .onConflictDoUpdate({
+      target: itemSets.id,
+      set: {
+        name: excluded(itemSets.name),
+        sortOrder: excluded(itemSets.sortOrder),
+      },
+    });
+
+  // 시드에서 빠진 아이템도 지우지 않는다. 사용자 인벤토리가 참조한다
+  await tx
+    .insert(items)
+    .values(
+      seed.items.map((item, index) => ({
+        id: item.id,
+        name: item.name,
+        slotType: item.slotType,
+        category: item.category,
+        price: item.price,
+        acquisition: item.acquisition,
+        setId: item.setId,
+        costumeAnchor: item.costumeAnchor,
+        assetPath: item.asset,
+        sortOrder: index + 1,
+      })),
+    )
+    .onConflictDoUpdate({
+      target: items.id,
+      set: {
+        name: excluded(items.name),
+        slotType: excluded(items.slotType),
+        category: excluded(items.category),
+        price: excluded(items.price),
+        acquisition: excluded(items.acquisition),
+        setId: excluded(items.setId),
+        costumeAnchor: excluded(items.costumeAnchor),
+        assetPath: excluded(items.assetPath),
+        sortOrder: excluded(items.sortOrder),
       },
     });
 
