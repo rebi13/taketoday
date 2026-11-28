@@ -22,6 +22,14 @@ export const COLOR_TOKENS = [
   { name: "reward", pair: "reward-foreground" },
   { name: "pending", pair: null },
   { name: "postponed", pair: null },
+  { name: "room-wall", pair: null },
+  { name: "room-floor", pair: null },
+  { name: "room-sky", pair: null },
+  { name: "room-frame", pair: null },
+  { name: "item-cozy-morning", pair: null },
+  { name: "item-green-room", pair: null },
+  { name: "item-night-desk", pair: null },
+  { name: "item-neutral", pair: null },
 ] as const;
 
 export const RADIUS_TOKENS = [
@@ -36,11 +44,13 @@ export const MOTION_TOKENS = ["duration-fast", "duration-reward"] as const;
 
 export const LAYER_TOKENS = [
   "z-wallpaper",
+  "z-flooring",
   "z-window",
   "z-wall-decor",
   "z-furniture",
   "z-floor",
   "z-character",
+  "z-costume",
 ] as const;
 
 export const PREVIEW_WIDTHS = [

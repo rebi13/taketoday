@@ -101,6 +101,12 @@ export const roomSlotsSchema = z.object({
     unit: z.literal("percent"),
   }),
   defaults: z.record(z.string(), z.string()),
+  /** 캐릭터가 서는 자리. 슬롯이 아니라 늘 그려진다 */
+  character: z.object({
+    box: boxSchema,
+    z: z.number().int(),
+    note: z.string().optional(),
+  }),
   slots: z
     .array(
       z.object({
